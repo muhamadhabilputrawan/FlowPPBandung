@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bandung — Bogor · Rel Tengah Malam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0B1220;
+    --panel:#141F35;
+    --panel-2:#1C2942;
+    --lamp:#F2C879;
+    --paper:#EDE6D6;
+    --steel:#6B8CAE;
+    --ember:#E8794B;
+    --line:rgba(237,230,214,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--night);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--lamp);color:var(--night);}
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;}
+
+  /* subtle moving stars background */
+  .sky{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 30%, var(--paper) 0%, transparent 60%),
+      radial-gradient(1px 1px at 60% 15%, var(--paper) 0%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 80% 60%, var(--paper) 0%, transparent 60%),
+      radial-gradient(1px 1px at 40% 80%, var(--paper) 0%, transparent 60%),
+      radial-gradient(1.5px 1.5px at 10% 70%, var(--paper) 0%, transparent 60%),
+      radial-gradient(1px 1px at 90% 25%, var(--paper) 0%, transparent 60%);
+    opacity:0.35;
+  }
+
+  .wrap{position:relative; z-index:1; max-width:720px; margin:0 auto; padding:0 24px;}
+
+  /* HERO */
+  .hero{
+    min-height:92vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:60px; padding-bottom:60px;
+    position:relative;
+  }
+  .eyebrow{
+    font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--lamp); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:22px; height:1px; background:var(--lamp); display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(38px, 8vw, 66px);
+    line-height:1.04;
+    color:var(--paper);
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--lamp); font-weight:500;
+  }
+  .hero-sub{
+    margin-top:22px; max-width:480px; font-size:14.5px; line-height:1.75;
+    color:rgba(237,230,214,0.72);
+  }
+  .hero-meta{
+    margin-top:44px; display:flex; gap:36px; flex-wrap:wrap;
+  }
+  .hero-meta div{border-left:1px solid var(--line); padding-left:14px;}
+  .hero-meta .num{font-family:'Fraunces',serif; font-size:26px; color:var(--lamp); font-weight:600;}
+  .hero-meta .lbl{font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(237,230,214,0.5); margin-top:4px;}
+
+  .scroll-cue{
+    position:absolute; bottom:0; left:0; font-size:11px; letter-spacing:0.1em;
+    text-transform:uppercase; color:rgba(237,230,214,0.4);
+    display:flex; align-items:center; gap:8px;
+  }
+  .scroll-cue .dot{width:5px;height:5px;border-radius:50%;background:var(--lamp); animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:0.3;} 50%{opacity:1;}}
+
+  /* TICKETS */
+  .section-label{
+    font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--steel);
+    margin-bottom:18px; padding-top:70px;
+  }
+  .tickets{
+    display:flex; flex-direction:column; gap:16px; margin-bottom:60px;
+  }
+  .ticket{
+    background:var(--paper);
+    color:var(--night);
+    border-radius:4px;
+    display:flex;
+    position:relative;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,0.5);
+  }
+  .ticket-main{
+    flex:1; padding:20px 18px; display:flex; flex-direction:column; gap:6px;
+  }
+  .ticket-line{font-family:'Fraunces',serif; font-weight:600; font-size:18px;}
+  .ticket-route{font-size:12.5px; color:#4A4238; display:flex; align-items:center; gap:8px;}
+  .ticket-route .arrow{color:var(--ember);}
+  .ticket-time{
+    font-size:13px; margin-top:4px; color:#4A4238; letter-spacing:0.02em;
+  }
+  .ticket-stub{
+    width:92px; border-left:2px dashed rgba(11,18,32,0.25);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:16px 10px; gap:4px;
+  }
+  .ticket-stub .price{font-family:'Fraunces',serif; font-weight:700; font-size:17px;}
+  .ticket-stub .tag{font-size:9px; letter-spacing:0.08em; text-transform:uppercase; color:#7a7264;}
+  .ticket::before, .ticket::after{
+    content:''; position:absolute; width:16px; height:16px; background:var(--night);
+    border-radius:50%; top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{left:calc(100% - 92px - 8px);}
+  .ticket::after{left:calc(100% - 92px - 8px);}
+
+  /* ROUTE / TIMELINE */
+  .route{
+    padding-bottom:80px;
+    position:relative;
+  }
+  .rail{
+    position:relative;
+    padding-left:34px;
+  }
+  .rail::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:2px;
+    background:repeating-linear-gradient(to bottom, var(--steel) 0 6px, transparent 6px 12px);
+  }
+  .stop{
+    position:relative; padding-bottom:36px;
+  }
+  .stop:last-child{padding-bottom:0;}
+  .stop::before{
+    content:''; position:absolute; left:-34px; top:4px; width:11px; height:11px;
+    border-radius:50%; background:var(--night); border:2px solid var(--lamp);
+  }
+  .stop.transit::before{border-color:var(--steel); background:var(--panel-2);}
+  .stop-time{
+    font-size:13px; color:var(--lamp); font-weight:600; letter-spacing:0.02em;
+  }
+  .stop.transit .stop-time{color:var(--steel);}
+  .stop-title{
+    font-family:'Fraunces',serif; font-size:19px; font-weight:600; margin-top:5px; color:var(--paper);
+  }
+  .stop-desc{
+    font-size:13px; line-height:1.7; color:rgba(237,230,214,0.62); margin-top:6px; max-width:440px;
+  }
+  .stop-badge{
+    display:inline-block; margin-top:10px; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--night); background:var(--lamp);
+    padding:3px 9px; border-radius:20px; font-weight:600;
+  }
+
+  /* FARE FOOTER */
+  .fare{
+    background:var(--panel);
+    border-top:1px solid var(--line);
+    padding:50px 0 60px;
+  }
+  .fare-inner{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  .fare-total .lbl{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(237,230,214,0.5);}
+  .fare-total .num{font-family:'Fraunces',serif; font-size:44px; color:var(--lamp); font-weight:600; margin-top:6px;}
+  .fare-note{
+    max-width:280px; font-size:12.5px; line-height:1.7; color:rgba(237,230,214,0.6);
+    border-left:2px solid var(--ember); padding-left:14px;
+  }
+
+  footer{
+    text-align:center; padding:40px 24px 50px; font-size:11px;
+    color:rgba(237,230,214,0.35); letter-spacing:0.05em;
+  }
+
+  @media (max-width:520px){
+    .ticket{flex-direction:column;}
+    .ticket-stub{width:100%; flex-direction:row; border-left:none; border-top:2px dashed rgba(11,18,32,0.25); justify-content:space-between; padding:12px 18px;}
+    .ticket::before,.ticket::after{display:none;}
+    .fare-inner{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="sky"></div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Access by KAI · H-7</div>
+    <h1>Bandung<br>ke <em>Bogor</em><br>naik kereta.</h1>
+    <p class="hero-sub">Berangkat malam dari Bandung, transit di Purwakarta sampai subuh, lanjut kereta ke Cikarang, lalu sambung KRL sampai Bogor.</p>
+    <div class="hero-meta">
+      <div><div class="num">11j 30m</div><div class="lbl">Bandung → Bogor</div></div>
+      <div><div class="num">Rp19rb</div><div class="lbl">Total ongkos / orang</div></div>
+      <div><div class="num">2</div><div class="lbl">Tiket CL wajib beli</div></div>
+    </div>
+    <div class="scroll-cue"><span class="dot"></span> Gulir untuk lihat rute</div>
+  </section>
+
+  <div class="section-label">— Tiket yang dipesan</div>
+  <p style="font-size:12.5px; line-height:1.7; color:rgba(237,230,214,0.62); margin-bottom:22px; border-left:2px solid var(--ember); padding-left:14px; max-width:440px;">Beli tiket paling lambat <strong style="color:var(--lamp); font-weight:600;">H-5</strong> sebelum keberangkatan lewat aplikasi <strong style="color:var(--paper); font-weight:600;">Access by KAI</strong>, biar nggak kehabisan kursi.</p>
+  <div class="tickets">
+    <div class="ticket">
+      <div class="ticket-main">
+        <div class="ticket-line">CL Bandung Raya</div>
+        <div class="ticket-route">Bandung <span class="arrow">➔</span> Purwakarta</div>
+        <div class="ticket-time">22.19 — 00.35 WIB</div>
+      </div>
+      <div class="ticket-stub">
+        <div class="price">Rp7.000</div>
+        <div class="tag">Tiket 1</div>
+      </div>
+    </div>
+    <div class="ticket">
+      <div class="ticket-main">
+        <div class="ticket-line">CL Walahar</div>
+        <div class="ticket-route">Purwakarta <span class="arrow">➔</span> Cikarang</div>
+        <div class="ticket-time">05.10 — 06.29 WIB</div>
+      </div>
+      <div class="ticket-stub">
+        <div class="price">Rp4.000</div>
+        <div class="tag">Tiket 2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">— Alur perjalanan</div>
+  <div class="route">
+    <div class="rail">
+
+      <div class="stop">
+        <div class="stop-time">19.00 WIB</div>
+        <div class="stop-title">Kumpul di Stasiun Bandung</div>
+        <div class="stop-desc">Makan malam dulu, santai.</div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time">22.19 WIB</div>
+        <div class="stop-title">Naik CL Bandung Raya</div>
+        <div class="stop-desc">Tiba Purwakarta 00.35 WIB.</div>
+        <div class="stop-badge">Tiket 1</div>
+      </div>
+
+      <div class="stop transit">
+        <div class="stop-time">00.35 — 05.00 WIB</div>
+        <div class="stop-title">Transit di Purwakarta</div>
+        <div class="stop-desc">Istirahat di stasiun sampai subuh.</div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time">05.10 WIB</div>
+        <div class="stop-title">Naik CL Walahar</div>
+        <div class="stop-desc">Tiba Cikarang 06.29 WIB.</div>
+        <div class="stop-badge">Tiket 2</div>
+      </div>
+
+      <div class="stop transit">
+        <div class="stop-time">06.30 WIB</div>
+        <div class="stop-title">Naik KRL dari Cikarang</div>
+        <div class="stop-desc">Tap-in pakai <strong style="color:var(--paper); font-weight:600;">Flazz, e-Money, atau GoTransit GoPay</strong>. Arah Manggarai.</div>
+      </div>
+
+      <div class="stop transit">
+        <div class="stop-time">07.50 WIB</div>
+        <div class="stop-title">Ganti peron di Manggarai</div>
+        <div class="stop-desc"><strong style="color:var(--paper); font-weight:600;">Tidak perlu tap-out</strong>, langsung pindah peron arah Bogor.</div>
+      </div>
+
+      <div class="stop">
+        <div class="stop-time">08.50 WIB</div>
+        <div class="stop-title">Tiba di Bogor</div>
+        <div class="stop-desc">Tap-out. Selesai.</div>
+        <div class="stop-badge">Selesai</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="fare">
+  <div class="wrap fare-inner">
+    <div class="fare-total">
+      <div class="lbl">Tiket CL (Bandung → Cikarang)</div>
+      <div class="num">± Rp15.000</div>
+    </div>
+    <div class="fare-total">
+      <div class="lbl">Saldo KRL (Cikarang → Manggarai → Bogor)</div>
+      <div class="num">± Rp20.000</div>
+    </div>
+    <div class="fare-note">Rp15.000 buat beli 2 tiket CL di awal (Bandung Raya + Walahar). Rp20.000 itu saldo <strong style="color:var(--paper); font-weight:600;">Flazz / e-Money / GoTransit GoPay</strong> buat tap-in KRL dari Cikarang, ganti peron di <strong style="color:var(--paper); font-weight:600;">Manggarai</strong>, sampai tap-out di Bogor.</div>
+  </div>
+</div>
+
+<footer>Bandung ⟶ Purwakarta ⟶ Cikarang ⟶ Manggarai ⟶ Bogor</footer>
+
+</div>
+</body>
+</html>
